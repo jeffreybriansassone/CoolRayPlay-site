@@ -95,6 +95,7 @@ header a:hover{text-decoration:underline}
 .ub button{flex:1 1 200px}.ui button.ur{border-color:transparent;background:var(--red);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;font-weight:500}.row b{display:block;font-size:22px}.row em{font-style:normal;font-weight:700;color:var(--ok);white-space:nowrap}
 .ui button:hover{outline:2px solid var(--btnedge);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:14px 22px;border-radius:16px;background:#c01a2e;color:#fff;font-weight:600;text-align:center}
 .duo{display:grid;gap:0}
 .duo img:last-child{margin:-14% 0 0 12%;width:88%}
 .duo img:first-child{width:88%}
@@ -335,6 +336,11 @@ function draw(){
  $('spots').replaceChildren(...spots.map(([x,y,w,h,name,run])=>{const b=document.createElement('button');b.setAttribute('aria-label',name);b.title=name;
   b.style.cssText=`left:${x/19.2}%;top:${y/6.4}%;width:${w/19.2}%;height:${h/6.4}%;border-radius:${h>150||w>1000?12:99}px`;b.onclick=run;return b}));
 }
+// The owner's own browsers: open the page once with #not-me to leave them out, #count-me to undo.
+function mine(){const off=location.hash=='#not-me';if(!off&&location.hash!='#count-me')return;
+let ok=true;try{off?localStorage.setItem('skipgc','t'):localStorage.removeItem('skipgc');ok=(localStorage.getItem('skipgc')=='t')==off}catch(e){ok=false}
+const n=document.createElement('p');n.className='toast';n.setAttribute('role','status');n.textContent=!ok?'This browser does not let the page remember that.':off?'Your visits from this browser are not counted.':'Visits from this browser are counted again.';document.body.append(n);setTimeout(()=>n.remove(),8000)}
+mine();addEventListener('hashchange',mine);
 // Counts each kind of demo use once per visit. If the counter is blocked, the demo works the same.
 const told={};
 function tell(n){if(told[n])return;told[n]=1;try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true})}catch(e){}}
