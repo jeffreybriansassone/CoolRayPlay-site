@@ -9,8 +9,8 @@
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--ok:#5fd68a;--ink:#f1f4f8;--soft:#bac4d3;--sel:#f4f6fa;--onsel:#14202a;--sheet:#ffffff24;--edge:#ffffff33;--line:#ffffff24;--btn:#ffffff26;--btnedge:#ffffff59;--veil:#0b0f18b8;--base:#0b0f18;--redtext:#ff9a8f;--red:linear-gradient(#ff5b45,#d2182f);--road:url(img/road-dark.jpg?v=5)}
-:root[data-look=light]{color-scheme:light;--ok:#0b6b2e;--ink:#14202a;--soft:#43555f;--sel:#14202a;--onsel:#fff;--sheet:#ffffffc4;--edge:#fff;--line:#10202b26;--btn:#ffffffd9;--btnedge:#10202b59;--veil:#eef3f5b8;--base:#eef3f5;--redtext:#b81428;--road:url(img/road-light.jpg?v=5)}
+:root{color-scheme:dark;--ok:#5fd68a;--ink:#f1f4f8;--soft:#bac4d3;--sel:#f4f6fa;--onsel:#14202a;--sheet:#ffffff24;--edge:#ffffff33;--line:#ffffff24;--btn:#ffffff26;--btnedge:#ffffff59;--veil:#0b0f18b8;--base:#0b0f18;--redtext:#ff9a8f;--red:linear-gradient(#ff5b45,#d2182f);--road:url(img/road-dark.jpg?v=6)}
+:root[data-look=light]{color-scheme:light;--ok:#0b6b2e;--ink:#14202a;--soft:#43555f;--sel:#14202a;--onsel:#fff;--sheet:#ffffffc4;--edge:#fff;--line:#10202b26;--btn:#ffffffd9;--btnedge:#10202b59;--veil:#eef3f5b8;--base:#eef3f5;--redtext:#b81428;--road:url(img/road-light.jpg?v=6)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--base);color:var(--ink);font:500 17px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -156,14 +156,14 @@ footer p{max-width:90ch;margin-bottom:8px}
 <body>
 <section class="band hero" id="demo">
 <header><b><img src="img/icon.png" alt="">CoolRayAutoPlay</b>
-<nav><a href="#install">Install</a><a href="#trial">Free trial</a><a href="#phones">Phones</a><a href="#features">Features</a><a href="#wheel">Wheel buttons</a><a href="#settings">Settings</a><a href="#status">Status</a></nav>
+<nav><a href="#install">Install</a><a href="#trial">Free trial</a><a href="#updates">Updates</a><a href="#phones">Phones</a><a href="#features">Features</a><a href="#wheel">Wheel buttons</a><a href="#settings">Settings</a><a href="#status">Status</a></nav>
 <div class="look" id="look" role="radiogroup" aria-label="Look of this page"><button role="radio" data-mode="auto">Auto</button>
 <button role="radio" data-mode="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
 <button role="radio" data-mode="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></div></header>
 <div class="in">
 <h1>Your phone's maps, music and calls, right on the dashboard</h1>
 <p>An app for the Geely Coolray that connects iPhones with CarPlay and Android phones with Android Auto. Press the buttons below to try it: these are the app's real screens.</p>
-<div class="unit"><div class="screen" id="screen"><img id="shot" src="img/home-dark.jpg?v=5" alt="CoolRayAutoPlay home screen"><div id="spots"></div></div></div>
+<div class="unit"><div class="screen" id="screen"><img id="shot" src="img/home-dark.jpg?v=6" alt="CoolRayAutoPlay home screen"><div id="spots"></div></div></div>
 <div class="help"><p id="hint" aria-live="polite">Press Start CarPlay.</p>
 <button id="b-phone">Choose a phone</button><button id="b-menu">Open quick menu</button><button id="b-first">See the first start</button><button id="b-fail">See a failed connection</button><button id="b-reset">Start over</button></div>
 <p class="note">The map and song are stand-ins drawn for this page. In the car you see your own CarPlay or Android Auto.</p>
@@ -207,22 +207,28 @@ footer p{max-width:90ch;margin-bottom:8px}
 <p class="note">Not on sale yet. We want to test it in more cars first.</p></div>
 <div class="ui"><div class="uh"><b>Activation</b></div><span class="ul">Car code</span>
 <div class="uc"><strong class="code">CR-DDAW-2ZVQ-B5TP</strong><p>Free trial: day 1 of 7. A day counts when you connect a phone.</p></div>
-<span class="ul">How to activate</span><div class="uc"><ol><li>Send the car code to the seller.</li><li>Save the file you get on a USB stick.</li><li>Plug in the stick and press "Look on the USB stick".</li></ol>
-<div class="ub"><button class="ur" data-do="look">Look on the USB stick</button><button data-do="save">Save the code to the stick</button></div></div></div></div></section>
+<span class="ul">How to activate</span><div class="uc"><ol><li>Send the car code to the seller.</li><li>Save the file you get on your phone.</li><li>Press "Send from phone". A USB stick works too.</li></ol>
+<div class="ub"><button class="ur" data-do="send">Send from phone</button><button data-do="look">Look on the USB stick</button><button data-do="save">Save the code to the stick</button></div></div></div></div></section>
+
+<section class="band" id="updates"><div class="in split"><div><h2>Update it with your phone</h2><p class="soft">You don't need a computer or a file manager in the car. Point your phone's camera at the two codes on the car's screen, choose the file and send it. A USB stick works too.</p>
+<p class="soft" style="margin-top:14px">Your settings and activation stay as they are. The codes shown here are samples.</p>
+<h3 style="margin-top:36px">Changed your mind? Take it out</h3><p class="soft" style="margin-top:10px">One button in Settings removes the app and its 5 GHz setup, with no USB stick. Only a small file with your trial days and activation stays, so they still count if you install it again.</p>
+<div class="ub"><button data-do="send">See Send from phone</button><button data-do="remove">See the removal</button></div></div>
+<img class="shot" data-shot="send" src="img/send-dark.jpg?v=6" alt="Send from phone screen with two sample codes to scan and three short steps" loading="lazy"></div></section>
 
 <section class="band" id="phones"><div class="in">
 <div class="split"><div><h2>Two kinds of phone, one app</h2><p class="soft">Press the phone's name and pick from the list. The red button then starts CarPlay for an iPhone or Android Auto for an Android phone.</p></div>
 <div class="ui"><div class="uh"><b>Choose a phone</b></div><span class="ul">Android Auto</span>
 <button class="uc row" data-do="android"><span><b>realme 8 Pro</b>Wireless · paired with the car</span></button>
 <span class="ul">CarPlay</span><button class="uc row" data-do="iphone"><span><b>iPhone 14 Pro Max</b>Wireless · paired with the car</span><em>✓ Selected</em></button></div></div>
-<div class="split flip"><img class="shot" src="img/android-auto.jpg?v=5" alt="Drawn example of Android Auto with a map and a music panel" loading="lazy">
+<div class="split flip"><img class="shot" src="img/android-auto.jpg?v=6" alt="Drawn example of Android Auto with a map and a music panel" loading="lazy">
 <div><h2>Wireless, or on the cable</h2><p class="soft">Both work for both phones. Going wireless uses the car's own Wi-Fi, so the cable stays in the glove box. You can switch from one phone to the other without restarting the car's screen.</p></div></div>
 </div></section>
 
 <section class="band" id="features"><div class="in">
 <div class="split"><div><h2>Hold three fingers for the quick menu</h2><p class="soft">Half a second is enough. Go back to the map, open settings, switch to the car's own screens or disconnect. It stays dark, so it is easy to see over any map.</p></div>
-<img class="shot" src="img/quick-menu.jpg?v=5" alt="Quick menu with Back, Settings, Car and Disconnect over a sample map" loading="lazy"></div>
-<div class="split flip"><div class="duo"><img class="shot" src="img/home-light.jpg?v=5" alt="Home screen in the light look" loading="lazy"><img class="shot" src="img/home-dark.jpg?v=5" alt="Home screen in the dark look" loading="lazy"></div>
+<img class="shot" src="img/quick-menu.jpg?v=6" alt="Quick menu with Back, Settings, Car and Disconnect over a sample map" loading="lazy"></div>
+<div class="split flip"><div class="duo"><img class="shot" src="img/home-light.jpg?v=6" alt="Home screen in the light look" loading="lazy"><img class="shot" src="img/home-dark.jpg?v=6" alt="Home screen in the dark look" loading="lazy"></div>
 <div><h2>Light by day, dark by night</h2><p class="soft">Automatic is light from 6 AM to 6 PM. You can also keep one look all the time.</p>
 <p class="note">Try the switch at the top of this page. It works the same way in the app.</p></div></div>
 <div class="split"><div><h2>Hear Maps over your music</h2><p class="soft">Choose how loud the music stays while Maps speaks. At 100% it is left alone. Move the slider to see the difference.</p></div>
@@ -275,15 +281,15 @@ footer p{max-width:90ch;margin-bottom:8px}
 <section class="band" id="settings"><div class="in"><h2>Settings you can read at a glance</h2>
 <p class="soft" style="margin-top:14px">These are the app's six settings pages. Pick one here, or press its name on the screen.</p>
 <div class="tabs" id="tabs" role="tablist" aria-label="Settings pages"></div>
-<div id="set-panel" role="tabpanel"><div class="unit"><div class="screen"><img id="set-shot" src="img/settings-picture-dark.jpg?v=5" alt="Picture settings"><div id="set-spots"></div></div></div>
+<div id="set-panel" role="tabpanel"><div class="unit"><div class="screen"><img id="set-shot" src="img/settings-picture-dark.jpg?v=6" alt="Picture settings"><div id="set-spots"></div></div></div>
 <dl id="set-list"></dl></div></div></section>
 
 <section class="band" id="status"><div class="in sheet"><h2>What works, and what is coming</h2>
 <div class="state"><div><h3>Works in the car</h3><ul>
-<li>CarPlay with an iPhone 14 Pro Max, wireless and by cable</li><li>Android Auto with a realme 8 Pro, wireless and by cable</li><li>Switching between the two</li><li>Calls, music and wheel buttons</li><li>Quick menu, light and dark look</li><li>Quieter music while Maps speaks</li><li>CarPlay connecting by itself when the car starts, if you want that</li><li>5 GHz Wi-Fi, with a switch in Settings</li><li>Longer sessions on 5 GHz, up to 74 minutes so far</li><li>Installing from the USB stick, with 5 GHz set up in the same go</li><li>The free trial, and activation from the stick</li></ul></div>
+<li>CarPlay with an iPhone 14 Pro Max, wireless and by cable</li><li>Android Auto with a realme 8 Pro, wireless and by cable</li><li>Switching between the two</li><li>Calls, music and wheel buttons</li><li>Quick menu, light and dark look</li><li>Quieter music while Maps speaks</li><li>CarPlay connecting by itself when the car starts, if you want that</li><li>5 GHz Wi-Fi, with a switch in Settings</li><li>Longer sessions on 5 GHz, up to 74 minutes so far</li><li>Installing from the USB stick, with 5 GHz set up in the same go</li><li>The free trial, and activation from the stick</li><li>Updates from the USB stick or an iPhone</li><li>Sending a file to the car from an Android phone</li><li>Removing the app with its own button</li></ul></div>
 <div><h3>Being worked on</h3><ul>
 <li><b>More cars and phones</b><span>So far we have tried one car, one iPhone and one Android phone. Others may behave differently.</span></li>
-<li><b>Updates from the USB stick</b><span>Built in, and next to be tested in the car.</span></li>
+<li><b>Activation from your phone</b><span>Built in, and next to be tested in the car. The USB stick already works.</span></li>
 <li><b>An even steadier connection</b><span>We keep testing and improving it. Phone calls on 5 GHz and busy places come next.</span></li></ul></div></div></div></section>
 
 <section class="band" id="know"><div class="in sheet know"><div><h2>Good to know first</h2><p class="soft" style="margin-top:14px">The honest version, before it goes anywhere near your car.</p></div>
@@ -293,7 +299,7 @@ footer p{max-width:90ch;margin-bottom:8px}
 <li><h3>The road comes first</h3><p class="soft">Set everything up while parked, and leave the screen alone while you drive.</p></li></ul></div></section>
 
 <section class="band"><div class="in split"><div><h2>Made for one head unit</h2><p class="soft">We haven't tried any other car or version yet.</p>
-<dl><dt>Our test car</dt><dd>A Coolray, model code SX11</dd><dt>System version</dt><dd>05.07.06000.H50.00032<br>Yours is in the car's settings, on the page "About this device".</dd><dt>Its screen unit</dt><dd>C3ALFUS by Neusoft, running Android 4.3</dd><dt>App shown here</dt><dd>1.1.2</dd></dl></div>
+<dl><dt>Our test car</dt><dd>A Coolray, model code SX11</dd><dt>System version</dt><dd>05.07.06000.H50.00032<br>Yours is in the car's settings, on the page "About this device".</dd><dt>Its screen unit</dt><dd>C3ALFUS by Neusoft, running Android 4.3</dd><dt>App shown here</dt><dd>1.2.2</dd></dl></div>
 <div class="warn"><h3>Keep Wi-Fi Direct off on H50 firmware</h3><p>Turning it on restarts the head unit. CoolRayAutoPlay hides that switch there and uses the car's hotspot.</p></div></div></section>
 
 <footer><div class="in"><p>CoolRayAutoPlay is a personal, experimental project built on coorlay by otnep and licensed under GPL-3.0. Its Android Auto part follows Open Headunit by Michael A. Reid, André Rinas and contributors, and is licensed under AGPL-3.0. Set it up while parked.</p>
@@ -302,8 +308,8 @@ footer p{max-width:90ch;margin-bottom:8px}
 
 <script>
 {
-const $=i=>document.getElementById(i),root=document.documentElement,side=['picture','sound','connection','iphone','appearance','help'];
-let look='dark',mode='auto',at='home',timer=0,hold=0,phone='iphone',usb=false,run=null,back='home',accepted=true,looked=false;
+const $=i=>document.getElementById(i),root=document.documentElement,side=['picture','sound','connection','phone','appearance','help'];
+let look='dark',mode='auto',at='home',timer=0,hold=0,phone='iphone',usb=false,run=null,back='home',accepted=true,looked=false,from='settings-help';
 const tabs=side.map((n,i)=>[38,106+i*73,384,68,n[0].toUpperCase()+n.slice(1)+' settings',()=>go('settings-'+n)]);
 const top_=[[1205,46,150,112,'Automatic look',()=>setLook('auto')],[1360,46,105,112,'Light look',()=>setLook('light')],[1470,46,115,112,'Dark look',()=>setLook('dark')],[1621,46,106,112,'Settings',()=>{back='home';go('settings-picture')}]];
 const app=(p=phone)=>p=='android'?'Android Auto':'CarPlay',shown=()=>run&&run.phone==phone&&run.usb==usb;
@@ -321,17 +327,19 @@ const views={
  connecting:()=>['Connecting. The card shows each step.',[[1555,usb&&phone=='iphone'?280:318,155,80,'Cancel',()=>go('home')]],'connecting'+(phone=='android'?'-android':'')+(usb?'-usb':'')],
  terms:()=>['This opens at the first start. Press I understand and accept.',[[1449,19,297,69,'I understand and accept',()=>{accepted=true;go('home')}],[1762,19,120,69,'Back',()=>go('home')]],'terms'],
  'terms-read':()=>['The disclaimer can be read again at any time.',[[1762,19,120,69,'Back',()=>go('settings-help')]],'terms-read'],
- activation:()=>[looked=='save'?'In the car, this writes the code to the stick, ready to send to us.':looked?'In the car, this finds your activation file on the stick. It works only in the car with this code.':'The code belongs to the car. This one is a sample.',[[64,493,878,68,'Look on the USB stick',()=>{looked=true;go('activation')}],[958,493,880,68,'Save the code to the stick',()=>{looked='save';go('activation')}],[1762,19,120,69,'Back',()=>{looked=false;go('settings-help')}]],'activation'],
+ activation:()=>[looked=='save'?'In the car, this writes the code to the stick, ready to send to us.':looked?'In the car, this finds your activation file on the stick. It works only in the car with this code.':'The code belongs to the car. This one is a sample.',[[64,492,580,67,'Send from phone',()=>{from='activation';go('send')}],[661,492,580,67,'Look on the USB stick',()=>{looked=true;go('activation')}],[1258,492,580,67,'Save the code to the stick',()=>{looked='save';go('activation')}],[1762,19,120,69,'Back',()=>{looked=false;go('settings-help')}]],'activation'],
+ send:()=>['These codes are samples. The car makes new ones each time, and the page closes when you leave it.',[[1762,19,120,69,'Back',()=>go(from)]],'send'],
+ remove:()=>['The app asks once more before anything is removed. This is only a demo.',[[1762,19,120,69,'Back',()=>go('settings-help')]],'remove'],
  failed:()=>['If it fails, the card says what to check.',[[1150,410,125,80,'Close',()=>go('home')],[1290,410,235,80,'Another iPhone',()=>go('phones')],[1540,410,170,80,'Try again',()=>go('connecting')]],'failed'],
  running:()=>[app(run.phone)+' is running. Press and hold the screen to open the quick menu. In the car, use three fingers.',[],run.phone=='android'?'android-auto':'carplay'],
  'quick-menu':()=>['Pick one of the four buttons.',[[456,121,234,198,'Back',()=>go('running')],[714,121,234,198,'Settings',()=>{back='running';go('settings-picture')}],[972,121,234,198,'Car',()=>{phone=run.phone;usb=run.usb;go('home')}],[1230,121,234,198,'Disconnect',()=>{run=null;go('home')}]],'quick-menu'+(run.phone=='android'?'-android':'')]};
 for(const n of side)views['settings-'+n]=()=>['Pick a page on the left, or press Back.',[...tabs,[1762,19,120,69,'Back',()=>go(back)],
  ...(n=='appearance'?[[480,150,1360,85,'Automatic',()=>setLook('auto')],[480,240,1360,90,'Always light',()=>setLook('light')],[480,335,1360,75,'Always dark',()=>setLook('dark')]]:[]),
- ...(n=='help'?[[480,388,670,68,'Activate',()=>go('activation')],[1167,388,672,68,'Disclaimer',()=>go('terms-read')]]:[])],'settings-'+n];
+ ...(n=='help'?[[480,388,670,68,'Activate',()=>go('activation')],[1167,388,672,68,'Disclaimer',()=>go('terms-read')],[480,558,670,67,'Send from phone',()=>{from='settings-help';go('send')}]]:[])],'settings-'+n];
 const plain=v=>v=='running'||v=='quick-menu';
 function draw(){
  const [hint,spots,pic]=views[at]();
- $('shot').src='img/'+pic+(plain(at)?'':'-'+look)+'.jpg?v=5';$('shot').alt='CoolRayAutoPlay: '+pic.replace(/-/g,' ');
+ $('shot').src='img/'+pic+(plain(at)?'':'-'+look)+'.jpg?v=6';$('shot').alt='CoolRayAutoPlay: '+pic.replace(/-/g,' ');
  $('hint').textContent=hint;$('b-menu').disabled=at=='quick-menu';$('b-phone').disabled=at=='phones';
  $('spots').replaceChildren(...spots.map(([x,y,w,h,name,run])=>{const b=document.createElement('button');b.setAttribute('aria-label',name);b.title=name;
   b.style.cssText=`left:${x/19.2}%;top:${y/6.4}%;width:${w/19.2}%;height:${h/6.4}%;border-radius:${h>150||w>1000?12:99}px`;b.onclick=run;return b}));
@@ -350,7 +358,7 @@ function setLook(m){
  mode=m;const h=new Date().getHours();look=m=='auto'?(h>=6&&h<18?'light':'dark'):m;root.dataset.look=look;
  for(const b of $('look').children){const on=b.dataset.mode==m;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}
  try{localStorage.look=m}catch{}
- draw();shotSet();for(const i of document.querySelectorAll('[data-shot]'))i.src=`img/${i.dataset.shot}-${look}.jpg?v=5`;
+ draw();shotSet();for(const i of document.querySelectorAll('[data-shot]'))i.src=`img/${i.dataset.shot}-${look}.jpg?v=6`;
 }
 for(const b of $('look').children)b.onclick=()=>setLook(b.dataset.mode);
 $('look').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:2,ArrowUp:2}[e.key];if(!d)return;e.preventDefault();const l=[...$('look').children],n=l[(l.findIndex(b=>b.dataset.mode==mode)+d)%3];setLook(n.dataset.mode);n.focus()};
@@ -363,7 +371,7 @@ $('b-phone').onclick=()=>go('phones');$('b-first').onclick=()=>{run=null;phone='
 
 // The readable cards further down open the same screen in the demo.
 const show=f=>()=>{run=null;usb=false;accepted=true;looked=false;f();$('screen').scrollIntoView({block:'center'})};
-const acts={terms:()=>{accepted=false;go('terms')},look:()=>{looked=true;go('activation')},save:()=>{looked='save';go('activation')},android:()=>pick_('android'),iphone:()=>pick_('iphone')};
+const acts={terms:()=>{accepted=false;go('terms')},look:()=>{looked=true;go('activation')},save:()=>{looked='save';go('activation')},send:()=>{from='settings-help';go('send')},remove:()=>go('remove'),android:()=>pick_('android'),iphone:()=>pick_('iphone')};
 for(const b of document.querySelectorAll('[data-do]'))b.onclick=show(acts[b.dataset.do]);
 
 const bars=[...Array(60)].map((_,i)=>({talk:i>=20&&i<40&&i%2,duck:i>=20&&i<40,h:35+50*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))}));
@@ -380,11 +388,11 @@ const sets=[
 ['Picture','#0a84ff',[['Full screen',"Hides the car's bottom bar, if the car allows it."],['Fewer picture freezes','Spreads the Wi-Fi traffic. Best left on.'],['Lower picture quality','Sends less over Wi-Fi, but looks less sharp.'],['Limit to 30 frames a second',"Easier on the car's screen unit, but less smooth."]]],
 ['Sound','#30b34f',[['Music while Maps speaks','How loud the music stays during spoken directions.'],['Incoming ringtone volume',"Changes only the ringtone, not music or the caller's voice."],['Extra echo removal','Callers hear less of their own voice.']]],
 ['Connection','#e0442e',[['Start CoolRayAutoPlay',"Opens when the car's screen turns on."],['Connect by itself','Starts wireless CarPlay without a press.'],['Wi-Fi band','Slide between 2.4 GHz and 5 GHz. 5 GHz is smoother, and its setup comes with the app.'],['Slower iPhone charging','1 A instead of 2.4 A over the cable.']]],
-['iPhone','#5e5ce6',[['Car Bluetooth','Shows whether it is on, and opens pairing.'],['iPhone for wireless CarPlay','Always use one iPhone, or let the app ask when there are several.']]],
+['Phone','#5e5ce6',[['Car Bluetooth','Shows whether it is on, and opens pairing for iPhone or Android.'],['iPhone for wireless CarPlay','Always use one iPhone, or let the app ask when there are several.']]],
 ['Appearance','#e08a00',[['Light and dark','Automatic, always light or always dark.'],['Home screen picture','Use your own picture from a USB stick.']]],
-['Help','#7b8594',[['Journal','A record of what the app did, to read, save to a USB stick or clear.'],['Activation','How the free trial stands, the car code and the disclaimer.'],['Updates','Looks for a newer version on a USB stick.'],['Head unit','How long it has been on since its last full start.'],['Detailed journal','Records more, for finding a problem.']]]];
+['Help','#7b8594',[['Journal','A record of what the app did, to read, save to a USB stick or clear.'],['Activation','How the free trial stands, the car code and the disclaimer.'],['Updates','Send a new version from your phone, or look for one on a USB stick.'],['Head unit','How long it has been on since its last full start.'],['Detailed journal','Records more, for finding a problem.'],['Remove the app','Takes the app and its 5 GHz setup out of the car.']]]];
 let page=0;
-const shotSet=()=>{const n=sets[page][0];$('set-shot').src=`img/settings-${n.toLowerCase()}-${look}.jpg?v=5`;$('set-shot').alt=n+' settings'};
+const shotSet=()=>{const n=sets[page][0];$('set-shot').src=`img/settings-${n.toLowerCase()}-${look}.jpg?v=6`;$('set-shot').alt=n+' settings'};
 function showSet(i,focus){page=i;shotSet();
  [...$('tabs').children].forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1});
  const t=$('tabs').children[i];$('set-panel').setAttribute('aria-labelledby',t.id);if(focus)t.focus();
