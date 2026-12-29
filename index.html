@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-look="dark">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoolRayAutoPlay</title>
+<meta name="description" content="Your phone's maps, music and calls on a Geely Coolray's dashboard, with CarPlay or Android Auto. Try the app's screens in your browser.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ok:#5fd68a;--ink:#f1f4f8;--soft:#bac4d3;--sel:#f4f6fa;--onsel:#14202a;--sheet:#ffffff24;--edge:#ffffff33;--line:#ffffff24;--btn:#ffffff26;--btnedge:#ffffff59;--veil:#0b0f18b8;--base:#0b0f18;--redtext:#ff9a8f;--red:linear-gradient(#ff5b45,#d2182f);--road:url(img/road-dark.jpg?v=5)}
+:root[data-look=light]{color-scheme:light;--ok:#0b6b2e;--ink:#14202a;--soft:#43555f;--sel:#14202a;--onsel:#fff;--sheet:#ffffffc4;--edge:#fff;--line:#10202b26;--btn:#ffffffd9;--btnedge:#10202b59;--veil:#eef3f5b8;--base:#eef3f5;--redtext:#b81428;--road:url(img/road-light.jpg?v=5)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--base);color:var(--ink);font:500 17px/1.55 Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* The same blurred road and veil as the app's settings, held still behind the page. */
+body::before{content:"";position:fixed;inset:-40px;z-index:-2;background:var(--road) 60% 50%/cover;filter:blur(24px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:var(--veil)}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);max-width:15em}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.sheet{background:var(--sheet);border:1px solid var(--edge);border-radius:28px;padding:clamp(22px,4.5vw,60px)}
+.in{max-width:1240px;margin:auto}
+.soft{color:var(--soft)}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--redtext);outline-offset:3px}
+
+header{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;max-width:1240px;margin:0 auto 40px}
+header b{display:flex;gap:12px;align-items:center;font-size:20px;margin-right:auto}
+header img{width:40px;border-radius:10px}
+header nav{display:flex;flex-wrap:wrap;gap:0 24px}
+header a{text-decoration:none;color:var(--ink);padding:10px 0}
+header a:hover{text-decoration:underline}
+.hero{padding-top:18px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--road) 70% 0/cover;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.look{display:flex;gap:2px;padding:4px;border:1.5px solid var(--btnedge);border-radius:99px;background:var(--btn)}
+.look button{display:grid;place-items:center;min-width:52px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--ink)}
+.look button:hover{background:var(--btn)}
+.look button[aria-checked=true]{background:var(--sel);color:var(--onsel)}
+.look svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero h1+p{margin:16px 0 30px;font-size:19px}
+
+.unit{background:#020304;border-radius:clamp(12px,2vw,28px);padding:clamp(6px,1vw,14px);box-shadow:0 30px 60px #0007,inset 0 0 0 1px #39424b}
+.screen{position:relative;aspect-ratio:3;overflow:hidden;border-radius:clamp(7px,1.2vw,16px);background:#000;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.screen img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.screen button{position:absolute;min-height:0;padding:0;border:0;border-radius:99px;background:transparent}
+.screen button:hover{background:#ffffff1c}
+.help{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:16px}
+.help p{flex:1 1 320px;font-size:18px}
+.help button{border:1.5px solid var(--btnedge);border-radius:99px;background:var(--btn);color:var(--ink);padding:8px 18px}
+.help button:hover{border-color:var(--ink)}
+.help button:disabled{opacity:.45;cursor:default}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+
+.five{display:grid;grid-template-columns:auto 1fr;gap:28px clamp(28px,5vw,80px);align-items:center;background:linear-gradient(#d93423,#b01026);color:#fff;border-radius:28px;padding:clamp(24px,4.5vw,56px)}
+.five strong{font-size:clamp(76px,12vw,150px);line-height:.85;letter-spacing:-.04em;white-space:nowrap}
+.five strong small{font-size:.36em;letter-spacing:0;margin-left:.12em}
+.five ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px}
+.five li{border-top:2px solid #ffffff80;padding-top:12px}
+.five li b{display:block;font-size:20px;line-height:1.25;margin-bottom:4px}
+.five .note{color:#fff;margin-top:22px}
+@media(max-width:860px){.five{grid-template-columns:1fr}.five ul{grid-template-columns:1fr}}
+
+.know{display:grid;grid-template-columns:4fr 8fr;gap:28px clamp(28px,5vw,80px)}
+.know ul{list-style:none;margin:0;padding:0}
+.know li{padding:18px 0;border-top:1px solid var(--line)}
+.know li:first-child{border:0;padding-top:4px}
+.know li p{margin-top:6px}
+@media(max-width:860px){.know{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:28px clamp(20px,5vw,72px);margin-top:36px}
+.facts strong{display:block;white-space:nowrap;font-size:clamp(38px,4.6vw,62px);line-height:1;margin-bottom:12px}
+.facts small{font-size:.42em;font-weight:600}
+
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px);align-items:center}
+.split+.split{margin-top:clamp(64px,9vw,128px)}
+.split.flip>:first-child{order:2}
+.split.flip{grid-template-columns:7fr 5fr}
+.split h2+p{margin-top:16px}
+.shot{border-radius:16px;box-shadow:0 18px 40px #0005}
+/* The app's smaller screens, set as text so that they can be read at any size. */
+.ui{border:1px solid var(--edge);border-radius:24px;padding:clamp(16px,2vw,24px);background:linear-gradient(var(--veil),var(--veil)),var(--road) 70% 50%/cover;box-shadow:0 18px 40px #0004;font-size:19px;line-height:1.5}
+.uh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}.uh>b{font-size:25px;line-height:1.2}
+.uc{display:block;width:100%;padding:18px 20px;border:0;border-radius:16px;background:var(--sheet);color:var(--ink);text-align:left}
+.uc p+p{margin-top:12px}.uc ol{margin:0;padding-left:1.3em}
+.ul{display:block;margin:16px 0 8px;font-size:18px;font-weight:600;color:var(--soft)}.uh+.ul{margin-top:0}
+.ui .code{display:block;font-size:clamp(22px,2.6vw,30px);margin-bottom:6px;white-space:nowrap}
+.ub{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ub button,.uh button{flex:0 1 auto;padding:8px 20px;border:1.5px solid var(--btnedge);border-radius:99px;background:var(--btn);color:var(--ink)}
+.ub button{flex:1 1 200px}.ui button.ur{border-color:transparent;background:var(--red);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;font-weight:500}.row b{display:block;font-size:22px}.row em{font-style:normal;font-weight:700;color:var(--ok);white-space:nowrap}
+.ui button:hover{outline:2px solid var(--btnedge);outline-offset:2px}
+.duo{display:grid;gap:0}
+.duo img:last-child{margin:-14% 0 0 12%;width:88%}
+.duo img:first-child{width:88%}
+
+.maps{display:grid;gap:18px}
+.wave{display:flex;align-items:center;gap:3px;height:150px}
+.wave i{flex:1;border-radius:9px;background:var(--soft);height:calc(var(--h)*1%);transition:height .25s}
+.wave i.talk{background:#e8303a}
+.maps label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--sel);margin:0}
+
+.wheel{width:100%;height:auto}
+.wheel g[data-k]{cursor:pointer}
+.wheel g[data-k]:hover .pad,.wheel g.on .pad{fill:#e8303a}
+.wheel g.on .call{fill:#fff}
+.keys{list-style:none;margin:22px 0 0;padding:0}
+.keys button{display:grid;grid-template-columns:9.5em 1fr;gap:14px;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:10px;background:none;color:inherit}
+.keys span{font-weight:500;color:var(--soft)}
+.keys button.on{background:var(--sel);color:var(--onsel)}
+.keys button.on span{color:inherit}
+
+.tabs{display:flex;gap:8px;margin:26px 0 16px;overflow-x:auto;padding:3px}
+.tabs button{flex:none;display:flex;gap:10px;align-items:center;padding:8px 18px 8px 14px;border:1.5px solid var(--btnedge);border-radius:99px;background:var(--btn);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--sel);color:var(--onsel)}
+.tabs i{width:16px;height:16px;border-radius:5px}
+#set-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px 40px;margin:26px 0 0}
+#set-list dt{color:var(--ink);font-weight:700}
+#set-list dd{font-weight:500;color:var(--soft)}
+
+.state{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(28px,6vw,96px);margin-top:36px}
+.state ul{list-style:none;padding:0;margin:16px 0 0}
+.state li{padding:12px 0;border-top:1px solid var(--line)}
+.state li b{display:block}
+.state li span{color:var(--soft)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:22px 0 0}
+dt{color:var(--soft)}dd{margin:0;font-weight:600}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px clamp(18px,3vw,40px);counter-reset:s}
+.steps li{counter-increment:s;color:var(--soft)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:20px}
+.steps b{display:block;color:var(--ink);font-size:20px;line-height:1.25;margin-bottom:6px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 16px}.steps li::before{grid-row:1/3;margin:0}}
+.warn{background:var(--red);color:#fff;border-radius:16px;padding:22px 26px}
+.warn p{margin-top:8px}
+footer{padding:32px max(5vw,16px);font-size:15px;color:var(--soft)}
+footer p{max-width:90ch;margin-bottom:8px}
+
+@media(max-width:820px){
+.split,.split.flip,.state{grid-template-columns:minmax(0,1fr)}
+.split.flip>:first-child{order:0}
+.facts{grid-template-columns:1fr}
+.unit{margin-inline:-8px}
+}
+@media(max-width:760px){header nav{order:3;width:100%}}
+@media(max-width:520px){header nav{gap:0 18px}.keys button{grid-template-columns:7.5em 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band hero" id="demo">
+<header><b><img src="img/icon.png" alt="">CoolRayAutoPlay</b>
+<nav><a href="#install">Install</a><a href="#trial">Free trial</a><a href="#phones">Phones</a><a href="#features">Features</a><a href="#wheel">Wheel buttons</a><a href="#settings">Settings</a><a href="#status">Status</a></nav>
+<div class="look" id="look" role="radiogroup" aria-label="Look of this page"><button role="radio" data-mode="auto">Auto</button>
+<button role="radio" data-mode="light" aria-label="Light" title="Light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+<button role="radio" data-mode="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></div></header>
+<div class="in">
+<h1>Your phone's maps, music and calls, right on the dashboard</h1>
+<p>An app for the Geely Coolray that connects iPhones with CarPlay and Android phones with Android Auto. Press the buttons below to try it: these are the app's real screens.</p>
+<div class="unit"><div class="screen" id="screen"><img id="shot" src="img/home-dark.jpg?v=5" alt="CoolRayAutoPlay home screen"><div id="spots"></div></div></div>
+<div class="help"><p id="hint" aria-live="polite">Press Start CarPlay.</p>
+<button id="b-phone">Choose a phone</button><button id="b-menu">Open quick menu</button><button id="b-first">See the first start</button><button id="b-fail">See a failed connection</button><button id="b-reset">Start over</button></div>
+<p class="note">The map and song are stand-ins drawn for this page. In the car you see your own CarPlay or Android Auto.</p>
+</div></section>
+
+<section class="band" id="five"><div class="in five">
+<strong>5<small>GHz</small></strong>
+<div><h2>A connection that keeps up with you</h2>
+<ul><li><b>Next to no lag</b>The map and your swipes keep up. We measured 1 short freeze in 107 minutes of CarPlay.</li>
+<li><b>Steady sound</b>Music kept playing, even during that one freeze.</li>
+<li><b>Set up for you</b>It comes with the app on the same USB stick. It adds two files to the car's system, replaces none, and can be taken out again.</li></ul>
+<p class="note">The freeze count is from three CarPlay sessions in one car, the longest 74 minutes. Wireless Android Auto uses 5 GHz too, in shorter tests so far. We are continuously testing and improving the connection. You can go back to 2.4 GHz in Settings at any time.</p></div>
+</div></section>
+
+<section class="band"><div class="in sheet">
+<h2>Measured in the car</h2>
+<div class="facts">
+<div><strong>1 to 2 <small>seconds</small></strong><p class="soft">to bring CarPlay back after using the car's own screens. It used to take about 20.</p></div>
+<div><strong>12 to 15 <small>seconds</small></strong><p class="soft">from pressing Start to a CarPlay picture, in most test runs.</p></div>
+<div><strong>6 to 8 <small>seconds</small></strong><p class="soft">to a wireless Android Auto picture once the car's Wi-Fi was on, in our two latest starts.</p></div>
+<div><strong>1 <small>freeze</small></strong><p class="soft">in 107 minutes of CarPlay on 5 GHz, lasting about 3 seconds. On 2.4 GHz there were 3 to 11 a minute.</p></div>
+</div></div></section>
+
+<section class="band" id="install"><div class="in sheet">
+<h2>Plug in a USB stick. The app installs itself</h2>
+<p class="soft" style="margin-top:14px">You don't need a file manager in the car. In our first test, the app was installed 7 seconds after the car found the stick.</p>
+<ol class="steps"><li><b>Copy</b><span>Put the package on an empty USB stick.</span></li>
+<li><b>Plug in</b><span>While parked, start the car, wait for its home screen and plug in the stick.</span></li>
+<li><b>Accept</b><span>The app opens by itself. Read the disclaimer and accept it.</span></li>
+<li><b>Wait a minute</b><span>5 GHz Wi-Fi is set up. Then connect your phone.</span></li></ol>
+<div class="split" style="margin-top:clamp(36px,5vw,64px)"><div><h3>Your choice comes first</h3><p class="soft" style="margin-top:10px">Nothing is added to the car's system, and no phone can connect, until you accept. The 5 GHz setup also checks the firmware first, and stops by itself on another version.</p></div>
+<div class="ui"><div class="uh"><b>Install at your own risk</b><button class="ur" data-do="terms">I understand and accept</button></div>
+<div class="uc"><p>CoolRayAutoPlay is an independent app. It is not made or approved by Apple, Google or Geely.</p>
+<p>Installing it, and the 5 GHz Wi-Fi setup that comes with it, could cause problems with your car's screen or affect your warranty. The setup adds two files to the car's system; they can be removed. A phone or car update could also stop it from working.</p>
+<p>Try the free trial before you pay. By installing or paying, you accept these risks. To the extent the law allows, we are not responsible for damage, repair costs or lost warranty.</p>
+<p>Set up the app only while parked.</p></div></div></div>
+</div></section>
+
+<section class="band" id="trial"><div class="in split"><div><h2>Try everything free for 7 days</h2><p class="soft">Nothing is locked during the trial. A day counts only when you connect a phone, so days in the garage are free.</p>
+<p class="soft" style="margin-top:14px">After that, it's one payment per car, with no subscription. You get a small file that activates the app in your car, even if you install it again.</p>
+<p class="note">Not on sale yet. We want to test it in more cars first.</p></div>
+<div class="ui"><div class="uh"><b>Activation</b></div><span class="ul">Car code</span>
+<div class="uc"><strong class="code">CR-DDAW-2ZVQ-B5TP</strong><p>Free trial: day 1 of 7. A day counts when you connect a phone.</p></div>
+<span class="ul">How to activate</span><div class="uc"><ol><li>Send the car code to the seller.</li><li>Save the file you get on a USB stick.</li><li>Plug in the stick and press "Look on the USB stick".</li></ol>
+<div class="ub"><button class="ur" data-do="look">Look on the USB stick</button><button data-do="save">Save the code to the stick</button></div></div></div></div></section>
+
+<section class="band" id="phones"><div class="in">
+<div class="split"><div><h2>Two kinds of phone, one app</h2><p class="soft">Press the phone's name and pick from the list. The red button then starts CarPlay for an iPhone or Android Auto for an Android phone.</p></div>
+<div class="ui"><div class="uh"><b>Choose a phone</b></div><span class="ul">Android Auto</span>
+<button class="uc row" data-do="android"><span><b>realme 8 Pro</b>Wireless · paired with the car</span></button>
+<span class="ul">CarPlay</span><button class="uc row" data-do="iphone"><span><b>iPhone 14 Pro Max</b>Wireless · paired with the car</span><em>✓ Selected</em></button></div></div>
+<div class="split flip"><img class="shot" src="img/android-auto.jpg?v=5" alt="Drawn example of Android Auto with a map and a music panel" loading="lazy">
+<div><h2>Wireless, or on the cable</h2><p class="soft">Both work for both phones. Going wireless uses the car's own Wi-Fi, so the cable stays in the glove box. You can switch from one phone to the other without restarting the car's screen.</p></div></div>
+</div></section>
+
+<section class="band" id="features"><div class="in">
+<div class="split"><div><h2>Hold three fingers for the quick menu</h2><p class="soft">Half a second is enough. Go back to the map, open settings, switch to the car's own screens or disconnect. It stays dark, so it is easy to see over any map.</p></div>
+<img class="shot" src="img/quick-menu.jpg?v=5" alt="Quick menu with Back, Settings, Car and Disconnect over a sample map" loading="lazy"></div>
+<div class="split flip"><div class="duo"><img class="shot" src="img/home-light.jpg?v=5" alt="Home screen in the light look" loading="lazy"><img class="shot" src="img/home-dark.jpg?v=5" alt="Home screen in the dark look" loading="lazy"></div>
+<div><h2>Light by day, dark by night</h2><p class="soft">Automatic is light from 6 AM to 6 PM. You can also keep one look all the time.</p>
+<p class="note">Try the switch at the top of this page. It works the same way in the app.</p></div></div>
+<div class="split"><div><h2>Hear Maps over your music</h2><p class="soft">Choose how loud the music stays while Maps speaks. At 100% it is left alone. Move the slider to see the difference.</p></div>
+<div class="maps"><div class="wave" id="wave" aria-hidden="true"></div>
+<label for="duck"><span>Music while Maps speaks</span><output id="duckv" for="duck">30%</output></label>
+<input id="duck" type="range" min="0" max="100" step="10" value="30"><p class="note" style="margin:0">Grey is music. Red is Maps speaking.</p></div></div>
+</div></section>
+
+<section class="band" id="wheel"><div class="in sheet split"><div><h2>The wheel buttons just work</h2><p class="soft">There is nothing to set up. Pick a button to find it on the wheel.</p><ul class="keys" id="keys"></ul></div>
+<svg class="wheel" viewBox="0 0 760 668" role="img" aria-label="Drawing of the Coolray steering wheel and its buttons">
+<defs>
+<path id="w-line" d="M380 48C560 48 692 180 692 350 692 468 644 556 594 594 564 616 520 616 520 616H240Q196 616 166 594C116 556 68 468 68 350 68 180 200 48 380 48Z"/>
+<pattern id="w-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r="1.15"/><circle cx="5.3" cy="5.3" r="1.15"/></pattern>
+<clipPath id="w-grips"><path d="M0 110 188 226V500L92 640H0ZM760 110 572 226V500L668 640H760Z"/></clipPath>
+<linearGradient id="w-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43494e"/><stop offset=".16" stop-color="#2c3135"/><stop offset=".7" stop-color="#1f2326"/><stop offset="1" stop-color="#121416"/></linearGradient>
+<linearGradient id="w-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f5"/><stop offset=".45" stop-color="#9ba3a9"/><stop offset="1" stop-color="#dfe3e6"/></linearGradient>
+<linearGradient id="w-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23282c"/><stop offset="1" stop-color="#0e1113"/></linearGradient>
+<linearGradient id="w-roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16191c"/><stop offset=".5" stop-color="#6a737a"/><stop offset="1" stop-color="#16191c"/></linearGradient>
+<path id="w-pod" d="M212 276 116 290Q82 298 62 352 50 394 74 410 88 420 112 420H212Z"/>
+<clipPath id="w-left"><use href="#w-pod"/></clipPath>
+<clipPath id="w-right"><use href="#w-pod" transform="matrix(-1 0 0 1 760 0)"/></clipPath>
+</defs>
+<g fill="none"><use href="#w-line" stroke="#090b0c" stroke-width="84"/><use href="#w-line" stroke="#15191b" stroke-width="74"/><use href="#w-line" stroke="#1f2427" stroke-width="60"/><use href="#w-line" stroke="#282e32" stroke-width="42"/><use href="#w-line" stroke="#30373b" stroke-width="22"/>
+<g clip-path="url(#w-grips)"><use href="#w-line" stroke="url(#w-dots)" stroke-width="72"/></g>
+<path d="M92 160 154 200M668 160 606 200M125 599 160 548M635 599 600 548" stroke="#050607" stroke-width="4"/><path d="M95 157 157 197M665 157 603 197M129 601 164 550M631 601 596 550" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+<path d="M190 98Q276 34 380 32T570 98" stroke="#fff" stroke-opacity=".16" stroke-width="8" stroke-linecap="round"/><path d="M256 606H504" stroke="#fff" stroke-opacity=".12" stroke-width="6" stroke-linecap="round"/>
+<path d="M380 80C544 80 660 200 660 350 660 452 618 532 574 565 550 583 516 583 516 583H244Q210 583 186 565C142 532 100 452 100 350 100 200 216 80 380 80Z" stroke="#d6dadd" stroke-width="2.4" stroke-dasharray="7 8" opacity=".55"/></g>
+<path d="M86 286Q150 254 236 250H524Q610 254 674 286L676 434Q610 446 552 442L522 584Q514 600 494 600H266Q246 600 238 584L208 442Q150 446 84 434Z" fill="#15181b"/>
+<path d="M222 440 252 570Q256 586 274 586H486Q504 586 508 570L538 440" fill="#0b0d0f" stroke="url(#w-metal)" stroke-width="8" stroke-linejoin="round"/>
+<g stroke="url(#w-metal)" stroke-width="13" stroke-linejoin="round"><use href="#w-pod" fill="#0a0c0e"/><use href="#w-pod" transform="matrix(-1 0 0 1 760 0)" fill="#0a0c0e"/></g>
+<g clip-path="url(#w-left)" fill="url(#w-key)" stroke="#000" stroke-width="2.5">
+<path d="M40 268H142V330H40ZM142 268H216V330H142ZM40 330H216V376H40ZM40 376H142V424H40Z"/>
+<g data-k="phone"><rect class="pad" x="142" y="376" width="74" height="48"/><path class="call" transform="translate(162 401) scale(.72)" d="M-13-9q3 15 21 18l5-6-8-5-4 3q-6-3-7-9l4-3-4-7z" fill="#3ccf65" stroke="none"/><path class="call" transform="translate(189 395) rotate(180) scale(.72)" d="M-13-9q3 15 21 18l5-6-8-5-4 3q-6-3-7-9l4-3-4-7z" fill="#ff4a4a" stroke="none"/></g>
+<rect x="116" y="345" width="42" height="20" rx="7" fill="url(#w-roll)"/>
+<g fill="none" stroke="#e8ecef" stroke-width="2.6" stroke-linecap="round"><path d="M106 320a11 11 0 1 1 17 0M114 312l6-6"/><path d="M182 349h14M182 355h14M182 361h14" opacity=".7"/></g><text x="180" y="313" fill="#e8ecef" stroke="none" font-size="14" font-weight="700" text-anchor="middle">LIM</text></g>
+<g clip-path="url(#w-right)" fill="url(#w-key)" stroke="#000" stroke-width="2.5">
+<g data-k="home"><rect class="pad" x="544" y="268" width="74" height="62"/><path d="M568 303l14-12 14 12M572 301v14h20v-14" fill="none" stroke="#e8ecef" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g data-k="mute"><rect class="pad" x="618" y="268" width="104" height="62"/><path transform="translate(0 -2)" d="M632 311h6l8-7v21l-8-7h-6zM630 304l25 20" fill="none" stroke="#e8ecef" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g data-k="skip"><path class="pad" d="M544 330H586V376H544ZM650 330H720V376H650Z"/><path d="M572 346l-13 9 13 9zM662 346l13 9-13 9z" fill="none" stroke="#e8ecef" stroke-linejoin="round"/></g>
+<g data-k="roll"><rect class="pad" x="586" y="330" width="64" height="46"/><rect x="597" y="346" width="42" height="18" rx="7" fill="url(#w-roll)"/><path d="M613 342l5-4 5 4zM613 368l5 4 5-4z" fill="#e8ecef" stroke="none"/></g>
+<g data-k="mode"><rect class="pad" x="544" y="376" width="74" height="48"/><text x="582" y="404" fill="#e8ecef" stroke="none" font-size="14" font-weight="700" text-anchor="middle">MODE</text></g>
+<path d="M618 376H720V424H618Z"/><path transform="translate(0 3)" d="M634 386h16v10h-16zM640 392h16v10h-16z" fill="#15181b" stroke="#e8ecef" stroke-width="2"/></g>
+<path d="M246 248Q380 226 514 248 548 254 552 292 558 376 536 446 516 508 462 522 380 536 298 522 244 508 224 446 202 376 208 292 212 254 246 248Z" fill="url(#w-hub)" stroke="#0a0c0d" stroke-width="3"/>
+<path d="M250 256Q380 235 510 256" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
+<path d="M232 440Q250 496 302 508 380 520 458 508 510 496 528 440" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="3"/>
+<rect x="322" y="318" width="116" height="66" rx="33" fill="#07090a" stroke="url(#w-metal)" stroke-width="6"/><path d="M369 336V366L396 351Z" fill="#e8ecef" stroke="#e8ecef" stroke-width="5" stroke-linejoin="round"/>
+<text x="380" y="426" fill="#000" fill-opacity=".55" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">AIRBAG</text></svg>
+</div></section>
+
+<section class="band" id="settings"><div class="in"><h2>Settings you can read at a glance</h2>
+<p class="soft" style="margin-top:14px">These are the app's six settings pages. Pick one here, or press its name on the screen.</p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Settings pages"></div>
+<div id="set-panel" role="tabpanel"><div class="unit"><div class="screen"><img id="set-shot" src="img/settings-picture-dark.jpg?v=5" alt="Picture settings"><div id="set-spots"></div></div></div>
+<dl id="set-list"></dl></div></div></section>
+
+<section class="band" id="status"><div class="in sheet"><h2>What works, and what is coming</h2>
+<div class="state"><div><h3>Works in the car</h3><ul>
+<li>CarPlay with an iPhone 14 Pro Max, wireless and by cable</li><li>Android Auto with a realme 8 Pro, wireless and by cable</li><li>Switching between the two</li><li>Calls, music and wheel buttons</li><li>Quick menu, light and dark look</li><li>Quieter music while Maps speaks</li><li>CarPlay connecting by itself when the car starts, if you want that</li><li>5 GHz Wi-Fi, with a switch in Settings</li><li>Longer sessions on 5 GHz, up to 74 minutes so far</li><li>Installing from the USB stick, with 5 GHz set up in the same go</li><li>The free trial, and activation from the stick</li></ul></div>
+<div><h3>Being worked on</h3><ul>
+<li><b>More cars and phones</b><span>So far we have tried one car, one iPhone and one Android phone. Others may behave differently.</span></li>
+<li><b>Updates from the USB stick</b><span>Built in, and next to be tested in the car.</span></li>
+<li><b>An even steadier connection</b><span>We keep testing and improving it. Phone calls on 5 GHz and busy places come next.</span></li></ul></div></div></div></section>
+
+<section class="band" id="know"><div class="in sheet know"><div><h2>Good to know first</h2><p class="soft" style="margin-top:14px">The honest version, before it goes anywhere near your car.</p></div>
+<ul><li><h3>It's a home-made app</h3><p class="soft">One Coolray owner's side project, with no guarantees. Adding an app or system files could cause problems with the car's screen, and your dealer may not cover the repair.</p></li>
+<li><h3>Apple hasn't approved it</h3><p class="soft">This isn't an official CarPlay product, and the key it connects with didn't come to us from Apple. A future iPhone update could block it.</p></li>
+<li><h3>Android Auto is unofficial too</h3><p class="soft">Google hasn't approved it, and it doesn't connect with a key of our own. A phone update could block that as well.</p></li>
+<li><h3>The road comes first</h3><p class="soft">Set everything up while parked, and leave the screen alone while you drive.</p></li></ul></div></section>
+
+<section class="band"><div class="in split"><div><h2>Made for one head unit</h2><p class="soft">We haven't tried any other car or version yet.</p>
+<dl><dt>Our test car</dt><dd>A Coolray, model code SX11</dd><dt>Version to look for</dt><dd>05.07.06000.H50.00032</dd><dt>Its screen unit</dt><dd>C3ALFUS by Neusoft, running Android 4.3</dd><dt>App shown here</dt><dd>1.1.2</dd></dl></div>
+<div class="warn"><h3>Keep Wi-Fi Direct off on H50 firmware</h3><p>Turning it on restarts the head unit. CoolRayAutoPlay hides that switch there and uses the car's hotspot.</p></div></div></section>
+
+<footer><div class="in"><p>CoolRayAutoPlay is a personal, experimental project built on coorlay by otnep and licensed under GPL-3.0. Its Android Auto part follows Open Headunit by Michael A. Reid, André Rinas and contributors, and is licensed under AGPL-3.0. Set it up while parked.</p>
+<p>Not affiliated with Geely, Apple or Google. CarPlay and iPhone are trademarks of Apple Inc. Android Auto is a trademark of Google LLC. Geely and Coolray are trademarks of Geely.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),root=document.documentElement,side=['picture','sound','connection','iphone','appearance','help'];
+let look='dark',mode='auto',at='home',timer=0,hold=0,phone='iphone',usb=false,run=null,back='home',accepted=true,looked=false;
+const tabs=side.map((n,i)=>[38,106+i*73,384,68,n[0].toUpperCase()+n.slice(1)+' settings',()=>go('settings-'+n)]);
+const top_=[[1205,46,150,112,'Automatic look',()=>setLook('auto')],[1360,46,105,112,'Light look',()=>setLook('light')],[1470,46,115,112,'Dark look',()=>setLook('dark')],[1621,46,106,112,'Settings',()=>{back='home';go('settings-picture')}]];
+const app=(p=phone)=>p=='android'?'Android Auto':'CarPlay',shown=()=>run&&run.phone==phone&&run.usb==usb;
+const pick_=p=>{phone=p;usb=false;go('home')},cable=v=>{usb=v;go('home')};
+// Each screen: what the hint says, the places to press, and the picture.
+const views={
+ home:()=>[!accepted?'No phone can connect until the disclaimer is accepted. Press the red button to see it again.':shown()?`${app()} stays connected in the background. Press Back to ${app()}.`:run?`${app(run.phone)} is still running. Press Start ${app()} to switch.`:`Press Start ${app()}, or press the phone's name to choose another.`,
+  [...top_,[78,422,250,127,'Wireless',()=>cable(false)],[338,422,200,127,'USB',()=>cable(true)],[620,438,520,96,'Choose a phone',()=>go('phones')],
+  [1203,420,637,128,(shown()?'Back to ':'Start ')+app(),()=>go(!accepted?'terms':shown()?'running':'connecting')]],
+  'home'+(phone=='android'?'-android':'')+(shown()?'-running':'')+(usb?'-usb':'')],
+ phones:()=>{const aa=usb&&phone=='android',cp=usb&&!aa;return[usb?`Here the ${aa?'realme':'iPhone'} is on the cable. Pick it there, or pick a wireless phone.`:'Pick a phone. The Android phone starts Android Auto, the iPhone starts CarPlay.',
+  [...(aa?[[36,142,1828,100,'realme 8 Pro by USB, Android Auto',()=>go('home')]]:[]),[36,aa?243:142,1828,aa?100:108,'realme 8 Pro, Android Auto',()=>pick_('android')],
+  ...(cp?[[36,306,1828,100,'iPhone 14 Pro Max by USB, CarPlay',()=>go('home')]]:[]),[36,aa?400:cp?407:306,1828,cp?100:106,'iPhone 14 Pro Max, CarPlay',()=>pick_('iphone')],
+  [1762,19,120,69,'Back',()=>go('home')]],'phones'+(phone=='android'?'-android':'')+(usb?'-usb':'')]},
+ connecting:()=>['Connecting. The card shows each step.',[[1555,usb&&phone=='iphone'?280:318,155,80,'Cancel',()=>go('home')]],'connecting'+(phone=='android'?'-android':'')+(usb?'-usb':'')],
+ terms:()=>['This opens at the first start. Press I understand and accept.',[[1449,19,297,69,'I understand and accept',()=>{accepted=true;go('home')}],[1762,19,120,69,'Back',()=>go('home')]],'terms'],
+ 'terms-read':()=>['The disclaimer can be read again at any time.',[[1762,19,120,69,'Back',()=>go('settings-help')]],'terms-read'],
+ activation:()=>[looked=='save'?'In the car, this writes the code to the stick, ready to send to us.':looked?'In the car, this finds your activation file on the stick. It works only in the car with this code.':'The code belongs to the car. This one is a sample.',[[64,493,878,68,'Look on the USB stick',()=>{looked=true;go('activation')}],[958,493,880,68,'Save the code to the stick',()=>{looked='save';go('activation')}],[1762,19,120,69,'Back',()=>{looked=false;go('settings-help')}]],'activation'],
+ failed:()=>['If it fails, the card says what to check.',[[1150,410,125,80,'Close',()=>go('home')],[1290,410,235,80,'Another iPhone',()=>go('phones')],[1540,410,170,80,'Try again',()=>go('connecting')]],'failed'],
+ running:()=>[app(run.phone)+' is running. Press and hold the screen to open the quick menu. In the car, use three fingers.',[],run.phone=='android'?'android-auto':'carplay'],
+ 'quick-menu':()=>['Pick one of the four buttons.',[[456,121,234,198,'Back',()=>go('running')],[714,121,234,198,'Settings',()=>{back='running';go('settings-picture')}],[972,121,234,198,'Car',()=>{phone=run.phone;usb=run.usb;go('home')}],[1230,121,234,198,'Disconnect',()=>{run=null;go('home')}]],'quick-menu'+(run.phone=='android'?'-android':'')]};
+for(const n of side)views['settings-'+n]=()=>['Pick a page on the left, or press Back.',[...tabs,[1762,19,120,69,'Back',()=>go(back)],
+ ...(n=='appearance'?[[480,150,1360,85,'Automatic',()=>setLook('auto')],[480,240,1360,90,'Always light',()=>setLook('light')],[480,335,1360,75,'Always dark',()=>setLook('dark')]]:[]),
+ ...(n=='help'?[[480,388,670,68,'Activate',()=>go('activation')],[1167,388,672,68,'Disclaimer',()=>go('terms-read')]]:[])],'settings-'+n];
+const plain=v=>v=='running'||v=='quick-menu';
+function draw(){
+ const [hint,spots,pic]=views[at]();
+ $('shot').src='img/'+pic+(plain(at)?'':'-'+look)+'.jpg?v=5';$('shot').alt='CoolRayAutoPlay: '+pic.replace(/-/g,' ');
+ $('hint').textContent=hint;$('b-menu').disabled=at=='quick-menu';$('b-phone').disabled=at=='phones';
+ $('spots').replaceChildren(...spots.map(([x,y,w,h,name,run])=>{const b=document.createElement('button');b.setAttribute('aria-label',name);b.title=name;
+  b.style.cssText=`left:${x/19.2}%;top:${y/6.4}%;width:${w/19.2}%;height:${h/6.4}%;border-radius:${h>150||w>1000?12:99}px`;b.onclick=run;return b}));
+}
+function go(v){clearTimeout(timer);at=v;if(v=='connecting'){run=null;timer=setTimeout(()=>{run={phone,usb};go('running')},2600)}draw()}
+// The app's own rule: Auto is light from 6 AM to 6 PM.
+function setLook(m){
+ mode=m;const h=new Date().getHours();look=m=='auto'?(h>=6&&h<18?'light':'dark'):m;root.dataset.look=look;
+ for(const b of $('look').children){const on=b.dataset.mode==m;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}
+ try{localStorage.look=m}catch{}
+ draw();shotSet();for(const i of document.querySelectorAll('[data-shot]'))i.src=`img/${i.dataset.shot}-${look}.jpg?v=5`;
+}
+for(const b of $('look').children)b.onclick=()=>setLook(b.dataset.mode);
+$('look').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:2,ArrowUp:2}[e.key];if(!d)return;e.preventDefault();const l=[...$('look').children],n=l[(l.findIndex(b=>b.dataset.mode==mode)+d)%3];setLook(n.dataset.mode);n.focus()};
+setInterval(()=>mode=='auto'&&setLook('auto'),6e4);
+const scr=$('screen'),stop=()=>clearTimeout(hold);
+scr.addEventListener('pointerdown',()=>{if(at=='running')hold=setTimeout(()=>go('quick-menu'),500)});
+for(const e of['pointerup','pointerleave','pointercancel'])scr.addEventListener(e,stop);
+scr.addEventListener('contextmenu',e=>e.preventDefault());
+$('b-phone').onclick=()=>go('phones');$('b-first').onclick=()=>{run=null;phone='iphone';usb=false;accepted=false;go('terms')};$('b-menu').onclick=()=>{accepted=true;run=run||{phone,usb};go('quick-menu')};$('b-fail').onclick=()=>{accepted=true;run=null;phone='iphone';usb=false;go('failed')};$('b-reset').onclick=()=>{accepted=true;run=null;phone='iphone';usb=false;go('home')};
+
+// The readable cards further down open the same screen in the demo.
+const show=f=>()=>{run=null;usb=false;accepted=true;looked=false;f();$('screen').scrollIntoView({block:'center'})};
+const acts={terms:()=>{accepted=false;go('terms')},look:()=>{looked=true;go('activation')},save:()=>{looked='save';go('activation')},android:()=>pick_('android'),iphone:()=>pick_('iphone')};
+for(const b of document.querySelectorAll('[data-do]'))b.onclick=show(acts[b.dataset.do]);
+
+const bars=[...Array(60)].map((_,i)=>({talk:i>=20&&i<40&&i%2,duck:i>=20&&i<40,h:35+50*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))}));
+$('wave').innerHTML=bars.map(b=>`<i class="${b.talk?'talk':''}"></i>`).join('');
+const wave=()=>{const v=+$('duck').value;$('duckv').textContent=v+'%';[...$('wave').children].forEach((e,i)=>{const b=bars[i];e.style.setProperty('--h',b.talk?b.h+12:b.duck?Math.max(3,b.h*v/100):b.h)})};
+$('duck').oninput=wave;wave();
+
+const keys=[['skip','Left and right','Previous and next song'],['roll','Roller','Volume up and down. Press for play or pause'],['mute','Mute','Silences the sound'],['mode','MODE','Changes the source, such as radio'],['phone','Phone','Answers and ends calls'],['home','Home',"Opens the car's home screen"]];
+$('keys').innerHTML=keys.map(([k,n,t])=>`<li><button data-key="${k}">${n}<span>${t}</span></button></li>`).join('');
+const pick=k=>{for(const e of document.querySelectorAll('[data-key],[data-k]'))e.classList.toggle('on',(e.dataset.key||e.dataset.k)==k)};
+for(const e of document.querySelectorAll('[data-key],[data-k]'))e.onclick=()=>pick(e.dataset.key||e.dataset.k);pick('skip');
+
+const sets=[
+['Picture','#0a84ff',[['Full screen',"Hides the car's bottom bar, if the car allows it."],['Fewer picture freezes','Spreads the Wi-Fi traffic. Best left on.'],['Lower picture quality','Sends less over Wi-Fi, but looks less sharp.'],['Limit to 30 frames a second',"Easier on the car's screen unit, but less smooth."]]],
+['Sound','#30b34f',[['Music while Maps speaks','How loud the music stays during spoken directions.'],['Incoming ringtone volume',"Changes only the ringtone, not music or the caller's voice."],['Extra echo removal','Callers hear less of their own voice.']]],
+['Connection','#e0442e',[['Start CoolRayAutoPlay',"Opens when the car's screen turns on."],['Connect by itself','Starts wireless CarPlay without a press.'],['Wi-Fi band','Slide between 2.4 GHz and 5 GHz. 5 GHz is smoother, and its setup comes with the app.'],['Slower iPhone charging','1 A instead of 2.4 A over the cable.']]],
+['iPhone','#5e5ce6',[['Car Bluetooth','Shows whether it is on, and opens pairing.'],['iPhone for wireless CarPlay','Always use one iPhone, or let the app ask when there are several.']]],
+['Appearance','#e08a00',[['Light and dark','Automatic, always light or always dark.'],['Home screen picture','Use your own picture from a USB stick.']]],
+['Help','#7b8594',[['Journal','A record of what the app did, to read, save to a USB stick or clear.'],['Activation','How the free trial stands, the car code and the disclaimer.'],['Updates','Looks for a newer version on a USB stick.'],['Head unit','How long it has been on since its last full start.'],['Detailed journal','Records more, for finding a problem.']]]];
+let page=0;
+const shotSet=()=>{const n=sets[page][0];$('set-shot').src=`img/settings-${n.toLowerCase()}-${look}.jpg?v=5`;$('set-shot').alt=n+' settings'};
+function showSet(i,focus){page=i;shotSet();
+ [...$('tabs').children].forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1});
+ const t=$('tabs').children[i];$('set-panel').setAttribute('aria-labelledby',t.id);if(focus)t.focus();
+ $('tabs').scrollLeft=t.offsetLeft-$('tabs').offsetLeft-40;
+ $('set-list').innerHTML=sets[i][2].map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')}
+$('tabs').innerHTML=sets.map(([n,c],i)=>`<button role="tab" id="tab-${i}" aria-controls="set-panel"><i style="background:${c}"></i>${n}</button>`).join('');
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>showSet(i));
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:5}[e.key];if(d){e.preventDefault();showSet((page+d)%6,1)}};
+$('set-spots').append(...sets.map(([n],i)=>{const b=document.createElement('button');b.title=n;b.tabIndex=-1;b.setAttribute('aria-label',n+' settings');b.style.cssText=`left:2%;top:${(106+i*73)/6.4}%;width:20%;height:10.6%`;b.onclick=()=>showSet(i);return b}));
+showSet(0);
+let saved;try{saved=localStorage.look}catch{}
+setLook(['light','dark'].includes(saved)?saved:'auto');
+}
+</script>
+</body>
+</html>
