@@ -296,7 +296,8 @@ footer p{max-width:90ch;margin-bottom:8px}
 <div class="warn"><h3>Keep Wi-Fi Direct off on H50 firmware</h3><p>Turning it on restarts the head unit. CoolRayAutoPlay hides that switch there and uses the car's hotspot.</p></div></div></section>
 
 <footer><div class="in"><p>CoolRayAutoPlay is a personal, experimental project built on coorlay by otnep and licensed under GPL-3.0. Its Android Auto part follows Open Headunit by Michael A. Reid, André Rinas and contributors, and is licensed under AGPL-3.0. Set it up while parked.</p>
-<p>Not affiliated with Geely, Apple or Google. CarPlay and iPhone are trademarks of Apple Inc. Android Auto is a trademark of Google LLC. Geely and Coolray are trademarks of Geely.</p></div></footer>
+<p>Not affiliated with Geely, Apple or Google. CarPlay and iPhone are trademarks of Apple Inc. Android Auto is a trademark of Google LLC. Geely and Coolray are trademarks of Geely.</p>
+<p>We count visits and demo use with GoatCounter, without cookies.</p></div></footer>
 
 <script>
 {
@@ -334,7 +335,10 @@ function draw(){
  $('spots').replaceChildren(...spots.map(([x,y,w,h,name,run])=>{const b=document.createElement('button');b.setAttribute('aria-label',name);b.title=name;
   b.style.cssText=`left:${x/19.2}%;top:${y/6.4}%;width:${w/19.2}%;height:${h/6.4}%;border-radius:${h>150||w>1000?12:99}px`;b.onclick=run;return b}));
 }
-function go(v){clearTimeout(timer);at=v;if(v=='connecting'){run=null;timer=setTimeout(()=>{run={phone,usb};go('running')},2600)}draw()}
+// Counts each kind of demo use once per visit. If the counter is blocked, the demo works the same.
+const told={};
+function tell(n){if(told[n])return;told[n]=1;try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+function go(v){tell('demo-used');if(v=='connecting')tell(phone=='android'?'demo-start-android-auto':'demo-start-carplay');clearTimeout(timer);at=v;if(v=='connecting'){run=null;timer=setTimeout(()=>{run={phone,usb};go('running')},2600)}draw()}
 // The app's own rule: Auto is light from 6 AM to 6 PM.
 function setLook(m){
  mode=m;const h=new Date().getHours();look=m=='auto'?(h>=6&&h<18?'light':'dark'):m;root.dataset.look=look;
@@ -389,5 +393,6 @@ let saved;try{saved=localStorage.look}catch{}
 setLook(['light','dark'].includes(saved)?saved:'auto');
 }
 </script>
+<script data-goatcounter="https://jeffreybriansassone.goatcounter.com/count" async src="https://gc.zgo.at/count.v4.js" crossorigin="anonymous" integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"></script>
 </body>
 </html>
